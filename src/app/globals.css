@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design tokens sourced from DESIGN.md ("Academic Excellence" system) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-hanken-grotesk);
+  --font-serif: var(--font-libre-caslon-text);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand */
+  --color-navy: #00234e;
+  --color-navy-deep: #000e27;
+  --color-navy-tint: #445f8c;
+  --color-red: #b8101f;
+  --color-red-bright: #dc3034;
+
+  /* Neutrals */
+  --color-canvas: #ffffff;
+  --color-editorial: #f4f4f4;
+  --color-hairline: #e5e5e5;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #44474f;
+
+  /* Type scale */
+  --text-display-hero: 64px;
+  --text-display-hero--line-height: 72px;
+  --text-display-hero-mobile: 40px;
+  --text-display-hero-mobile--line-height: 48px;
+  --text-headline-quote: 32px;
+  --text-headline-quote--line-height: 44px;
+  --text-headline-section: 24px;
+  --text-headline-section--line-height: 32px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 16px;
+  --text-nav-link: 14px;
+  --text-nav-link--line-height: 20px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
