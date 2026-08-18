@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { useState } from "react";
 
 import {
@@ -26,6 +27,12 @@ interface SiteHeaderProps {
 export function SiteHeader({ settings }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { school, contact, socialLinks } = settings;
+
+  // Lock body scroll when drawer is open
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 shadow-[0_1px_12px_rgba(0,14,39,0.08)]">
@@ -139,36 +146,70 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
             </svg>
           </button>
         </div>
-
-        {isMenuOpen && (
-          <nav
-            id="mobile-nav"
-            aria-label="Primary"
-            className="border-t border-hairline bg-white px-5 py-4 md:hidden"
-          >
-            <ul className="flex flex-col gap-1 text-body-md font-medium">
-              {primaryNav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-sm px-2 py-2.5 text-navy transition-colors duration-200 hover:bg-editorial hover:text-red"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/admissions"
-              onClick={() => setIsMenuOpen(false)}
-              className="mt-4 flex items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors duration-200 hover:bg-navy-royal"
-            >
-              Apply Now
-            </Link>
-          </nav>
-        )}
       </div>
+
+      {/* Backdrop */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 md:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        onClick={() => setIsMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      {/* Right-side drawer */}
+      <nav
+        id="mobile-nav"
+        aria-label="Primary"
+        className={`fixed top-0 right-0 z-50 flex h-full w-72 flex-col bg-white shadow-xl transition-transform duration-300 ease-in-out md:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
+        {/* Drawer header */}
+        <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
+          <span className="text-headline-section font-bold text-navy">Menu</span>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(false)}
+            aria-label="Close menu"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm text-navy transition-colors duration-200 hover:bg-editorial"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Drawer nav links */}
+        <ul className="flex-1 overflow-y-auto px-5 py-4 text-body-md font-medium">
+          {primaryNav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="block rounded-sm px-2 py-3 text-navy transition-colors duration-200 hover:bg-editorial hover:text-red"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Drawer footer */}
+        <div className="border-t border-hairline px-5 py-4">
+          <Link
+            href="/admissions"
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors duration-200 hover:bg-navy-royal"
+          >
+            Apply Now
+          </Link>
+        </div>
+      </nav>
     </header>
   );
 }
