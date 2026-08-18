@@ -5,11 +5,17 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
-import { contact, heroSlides } from "@/lib/site-content";
+import type { HeroSlide } from "@/types/content";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  readonly eyebrow: string;
+  readonly heading: string;
+  readonly slides: readonly HeroSlide[];
+}
+
+export function HeroSection({ eyebrow, heading, slides }: HeroSectionProps) {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slideCount = heroSlides.length;
+  const slideCount = slides.length;
 
   const goToSlide = (index: number) => {
     setActiveSlide(((index % slideCount) + slideCount) % slideCount);
@@ -18,9 +24,9 @@ export function HeroSection() {
   return (
     <section
       aria-label="Highlights"
-      className="relative h-[560px] w-full overflow-hidden bg-navy-deep md:h-[720px]"
+      className="relative h-[560px] w-full overflow-hidden bg-gradient-to-b from-navy-deep via-navy-deep to-navy md:h-[720px]"
     >
-      {heroSlides.map((slide, index) => (
+      {slides.map((slide, index) => (
         <Image
           key={slide.image}
           src={slide.image}
@@ -38,14 +44,14 @@ export function HeroSection() {
 
       <div className="relative flex h-full flex-col items-center justify-center gap-6 px-5 text-center">
         <p className="text-label-caps font-semibold uppercase tracking-[0.1em] text-white">
-          Welcome to Rapti Modern Academy
+          {eyebrow}
         </p>
         <h1 className="max-w-3xl text-display-hero-mobile font-extrabold tracking-[-0.02em] text-white md:text-display-hero">
-          Academic Excellence. Global Perspective.
+          {heading}
         </h1>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
-            href={contact.admissionsFormHref}
+            href="/admissions"
             className="rounded-full border-2 border-white px-6 py-3 text-nav-link font-medium text-white transition-colors hover:bg-white hover:text-navy"
           >
             Admissions
@@ -83,7 +89,7 @@ export function HeroSection() {
         role="tablist"
         aria-label="Slide selector"
       >
-        {heroSlides.map((slide, index) => (
+        {slides.map((slide, index) => (
           <button
             key={slide.image}
             type="button"

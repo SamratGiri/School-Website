@@ -1,29 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 import {
   FacebookIcon,
-  GraduationCapIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
   YoutubeIcon,
 } from "@/components/icons";
-import { contact, primaryNav, school, socialLinks } from "@/lib/site-content";
+import { primaryNav } from "@/lib/site-content";
+import type { SiteSettings } from "@/lib/site-settings";
 
 const socialIcons = {
   facebook: FacebookIcon,
   youtube: YoutubeIcon,
 };
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  readonly settings: SiteSettings;
+}
+
+export function SiteHeader({ settings }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { school, contact, socialLinks } = settings;
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="hidden bg-navy text-white md:block">
+    <header className="sticky top-0 z-50 shadow-[0_1px_12px_rgba(0,14,39,0.08)]">
+      <div className="hidden bg-gradient-to-r from-navy-deep via-navy to-navy-royal text-white md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-16 py-2 text-nav-link">
           <div className="flex items-center gap-4">
             {socialLinks.map(({ label, href, icon }) => {
@@ -33,15 +39,15 @@ export function SiteHeader() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="text-white/80 transition-colors hover:text-white"
+                  className="text-white/80 transition-colors duration-200 hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
               );
             })}
             <Link
-              href={contact.admissionsFormHref}
-              className="border-l border-white/20 pl-4 text-white/80 transition-colors hover:text-white"
+              href="/admissions"
+              className="border-l border-white/20 pl-4 text-white/80 transition-colors duration-200 hover:text-white"
             >
               Admission Form (School)
             </Link>
@@ -53,14 +59,14 @@ export function SiteHeader() {
             </span>
             <a
               href={`mailto:${contact.email}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-white"
+              className="flex items-center gap-1.5 transition-colors duration-200 hover:text-white"
             >
               <MailIcon className="h-4 w-4" />
               {contact.email}
             </a>
             <a
               href={`tel:${contact.phone}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-white"
+              className="flex items-center gap-1.5 transition-colors duration-200 hover:text-white"
             >
               <PhoneIcon className="h-4 w-4" />
               {contact.phone}
@@ -69,14 +75,20 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="border-b border-hairline bg-white">
+      <div className="border-b border-hairline bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-16">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-headline-section font-bold text-navy"
-          >
-            <GraduationCapIcon className="h-7 w-7 shrink-0" />
-            <span>{school.name}</span>
+          <Link href="/" className="group flex items-center gap-3" aria-label={school.name}>
+            <Image
+              src="/screen.png"
+              alt=""
+              width={64}
+              height={68}
+              priority
+              className="h-16 w-auto shrink-0 rounded-sm transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+            <span className="whitespace-nowrap text-headline-section font-bold text-navy">
+              {school.name.toUpperCase()}
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden md:block">
@@ -85,7 +97,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-navy transition-colors hover:text-red"
+                    className="relative text-navy transition-colors duration-200 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-0 after:bg-red after:transition-all after:duration-300 hover:text-red hover:after:w-full"
                     aria-current={item.href === "/" ? "page" : undefined}
                   >
                     {item.label}
@@ -96,8 +108,8 @@ export function SiteHeader() {
           </nav>
 
           <Link
-            href={contact.admissionsFormHref}
-            className="hidden shrink-0 rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep md:inline-flex md:items-center md:justify-center"
+            href="/admissions"
+            className="hidden shrink-0 items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors duration-200 hover:bg-navy-royal md:inline-flex"
           >
             Apply Now
           </Link>
@@ -108,7 +120,7 @@ export function SiteHeader() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-navy transition-colors hover:bg-editorial md:hidden"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm text-navy transition-colors duration-200 hover:bg-editorial md:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -140,7 +152,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="block rounded-sm px-2 py-2.5 text-navy transition-colors hover:bg-editorial hover:text-red"
+                    className="block rounded-sm px-2 py-2.5 text-navy transition-colors duration-200 hover:bg-editorial hover:text-red"
                   >
                     {item.label}
                   </Link>
@@ -148,9 +160,9 @@ export function SiteHeader() {
               ))}
             </ul>
             <Link
-              href={contact.admissionsFormHref}
+              href="/admissions"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-4 flex items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep"
+              className="mt-4 flex items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors duration-200 hover:bg-navy-royal"
             >
               Apply Now
             </Link>

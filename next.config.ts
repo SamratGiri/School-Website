@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
         pathname: "/**",
         search: "",
       },
+      {
+        // Admin-uploaded photos served from the Cloudinary CDN. No `search`
+        // constraint: Cloudinary appends an analytics query param (?_a=...).
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
   },
 };

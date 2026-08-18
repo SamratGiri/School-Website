@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/page-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { facilitiesPage } from "@/lib/site-content";
+import { getPublicSiteSettings } from "@/lib/public-settings";
 
 export const metadata: Metadata = {
   title: "Facilities | Rapti Modern Academy",
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
     "Explore the campus facilities at Rapti Modern Academy, including the library, reading room, science laboratories, and computer labs.",
 };
 
-const FacilitiesPage = (): ReactElement => {
+const FacilitiesPage = async (): Promise<ReactElement> => {
+  const settings = await getPublicSiteSettings();
+
   return (
     <>
-      <SiteHeader />
+      <SiteHeader settings={settings} />
       <main className="flex-1">
         <PageIntro
           eyebrow={facilitiesPage.eyebrow}
@@ -25,7 +28,7 @@ const FacilitiesPage = (): ReactElement => {
         />
         <FacilitiesShowcase />
       </main>
-      <SiteFooter />
+      <SiteFooter settings={settings} />
     </>
   );
 };

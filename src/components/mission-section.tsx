@@ -2,9 +2,22 @@ import Image from "next/image";
 
 import { FadeIn } from "@/components/fade-in";
 import { PlayIcon, QuoteMarkIcon } from "@/components/icons";
-import { missionQuote } from "@/lib/site-content";
+import type { HomeContent } from "@/types/content";
 
-export function MissionSection() {
+interface MissionSectionProps {
+  readonly mission: Pick<
+    HomeContent,
+    | "missionQuote"
+    | "missionAttribution"
+    | "missionAttributionRole"
+    | "missionVideoImage"
+    | "missionVideoImageAlt"
+    | "missionCaption"
+    | "missionCaptionSubtitle"
+  >;
+}
+
+export function MissionSection({ mission }: MissionSectionProps) {
   return (
     <section aria-labelledby="mission-heading" className="bg-editorial">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:items-center md:gap-16 md:px-16 md:py-30">
@@ -18,11 +31,11 @@ export function MissionSection() {
           <FadeIn delay={0.15}>
             <blockquote className="relative border-l-2 border-red pl-6">
               <p className="text-headline-quote font-normal text-ink font-serif">
-                {missionQuote.quote}
+                {mission.missionQuote}
               </p>
               <footer className="mt-4 text-body-md text-ink-muted">
                 <cite className="not-italic">
-                  {missionQuote.attribution}, {missionQuote.attributionRole}
+                  {mission.missionAttribution}, {mission.missionAttributionRole}
                 </cite>
               </footer>
             </blockquote>
@@ -32,8 +45,8 @@ export function MissionSection() {
         <FadeIn variant="scale" delay={0.3}>
           <div className="group relative aspect-4/5 w-full max-w-md overflow-hidden rounded-sm md:ml-auto">
             <Image
-              src={missionQuote.videoImage}
-              alt={missionQuote.videoImageAlt}
+              src={mission.missionVideoImage}
+              alt={mission.missionVideoImageAlt}
               fill
               sizes="(min-width: 768px) 420px, 90vw"
               className="object-cover"
@@ -47,12 +60,8 @@ export function MissionSection() {
               <PlayIcon className="h-6 w-6 translate-x-0.5" />
             </button>
             <div className="absolute bottom-0 left-0 px-6 py-5 text-white">
-              <p className="text-headline-section font-bold">
-                {missionQuote.caption}
-              </p>
-              <p className="text-body-md text-white/80">
-                {missionQuote.captionSubtitle}
-              </p>
+              <p className="text-headline-section font-bold">{mission.missionCaption}</p>
+              <p className="text-body-md text-white/80">{mission.missionCaptionSubtitle}</p>
             </div>
           </div>
         </FadeIn>

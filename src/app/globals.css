@@ -6,9 +6,10 @@
   --font-serif: var(--font-libre-caslon-text);
 
   /* Brand */
-  --color-navy: #00234e;
-  --color-navy-deep: #000e27;
-  --color-navy-tint: #445f8c;
+  --color-navy: #002b5e;
+  --color-navy-deep: #021024;
+  --color-navy-royal: #0a3f8c;
+  --color-navy-tint: #4d6a9e;
   --color-red: #b8101f;
   --color-red-bright: #dc3034;
 
@@ -41,4 +42,24 @@
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
+}
+
+/* Visible focus ring for keyboard users (ui-ux-pro-max: accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Brand-tinted text selection */
+::selection {
+  background: var(--color-navy);
+  color: var(--color-canvas);
+}
+
+/* Smooth in-page anchors, honoring reduced-motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

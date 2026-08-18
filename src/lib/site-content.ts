@@ -28,6 +28,7 @@ export const primaryNav = [
   { label: "Admissions", href: "/admissions" },
   { label: "Facilities", href: "/facilities" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const heroSlides = [
