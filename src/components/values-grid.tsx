@@ -24,7 +24,7 @@ export const ValuesGrid = ({ heading, items }: ValuesGridProps): ReactElement =>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, index) => (
             <FadeIn key={item.title} delay={index * 0.05} amount={0.2}>
-              <div className="h-full rounded-sm border border-hairline bg-white p-6">
+              <div className="h-full rounded-xl border border-hairline bg-white p-6">
                 <h3 className="text-headline-section font-bold text-navy">{item.title}</h3>
                 <p className="mt-3 text-body-md text-ink-muted">{item.description}</p>
               </div>

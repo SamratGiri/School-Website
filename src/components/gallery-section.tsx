@@ -10,7 +10,7 @@ interface GallerySectionProps {
 
 export function GallerySection({ images, heading = "Life at Rapti Modern" }: GallerySectionProps) {
   return (
-    <section aria-labelledby="gallery-heading" className="bg-gradient-to-b from-navy to-navy-deep">
+    <section aria-labelledby="gallery-heading" className="bg-navy">
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-16 md:py-30">
         <FadeIn>
           <h2
@@ -22,7 +22,7 @@ export function GallerySection({ images, heading = "Life at Rapti Modern" }: Gal
         </FadeIn>
 
         {images.length === 0 ? (
-          <p className="rounded-sm border border-white/20 px-6 py-10 text-center text-body-lg text-white/70">
+          <p className="rounded-lg border border-white/20 px-6 py-10 text-center text-body-lg text-white/70">
             New photos coming soon.
           </p>
         ) : (

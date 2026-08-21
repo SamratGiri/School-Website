@@ -65,6 +65,8 @@ export const pageFieldSchemas: Record<PageSlug, readonly PageFieldDef[]> = {
   home: [
     { kind: "text", key: "heroEyebrow", label: "Hero eyebrow" },
     { kind: "text", key: "heroHeading", label: "Hero heading" },
+    { kind: "text", key: "heroTagline", label: "Hero tagline" },
+    { kind: "textarea", key: "heroDescription", label: "Hero description", rows: 3 },
     { kind: "objectList", key: "heroSlides", label: "Hero slides", itemLabel: "Slide", fields: heroSlidesFields },
     { kind: "textarea", key: "missionQuote", label: "Mission quote", rows: 4 },
     { kind: "text", key: "missionAttribution", label: "Mission attribution" },

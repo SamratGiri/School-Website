@@ -8,6 +8,7 @@ import { MapPinIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { newsEventImageUrl } from "@/lib/image-urls";
+import { formatDate } from "@/lib/dates";
 import { getEventById } from "@/lib/queries";
 import { getPublicSiteSettings } from "@/lib/public-settings";
 
@@ -37,7 +38,7 @@ export default async function EventDetailPage({
               &larr; All events
             </Link>
             <p className="mt-6 text-label-caps font-semibold tracking-[0.1em] text-red uppercase">
-              {item.eventDate.toLocaleDateString()}
+              {formatDate(item.eventDate)}
             </p>
             <h1 className="mt-3 text-display-hero-mobile font-extrabold tracking-[-0.02em] text-ink">
               {item.title}
@@ -47,7 +48,7 @@ export default async function EventDetailPage({
               {item.location}
             </p>
             {image && (
-              <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-sm">
+              <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-xl">
                 <Image src={image} alt={item.title} fill sizes="768px" className="object-cover" />
               </div>
             )}

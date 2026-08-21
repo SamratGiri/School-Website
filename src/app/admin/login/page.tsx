@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-editorial px-5">
-      <div className="w-full max-w-sm rounded-sm border border-hairline bg-white p-8">
+      <div className="w-full max-w-sm rounded-xl border border-hairline bg-white p-8">
         <h1 className="text-headline-section font-bold text-navy">Admin Login</h1>
         <p className="mt-2 text-body-md text-ink-muted">Sign in to manage the website.</p>
         <LoginForm />

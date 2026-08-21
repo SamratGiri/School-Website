@@ -38,14 +38,14 @@ export const AdmissionsRequirements = ({
         </FadeIn>
 
         <FadeIn delay={0.15} amount={0.3}>
-          <div className="flex h-full flex-col justify-between gap-8 rounded-sm bg-navy p-8 text-white">
+          <div className="flex h-full flex-col justify-between gap-8 rounded-xl bg-navy p-8 text-white">
             <div>
               <h3 className="text-headline-section font-bold">{ctaTitle}</h3>
               <p className="mt-3 text-body-md text-white/80">{ctaDescription}</p>
             </div>
             <a
               href={`mailto:${contactEmail}`}
-              className="inline-flex w-fit items-center justify-center rounded-sm border-2 border-white px-6 py-3 text-nav-link font-medium text-white transition-colors hover:bg-white hover:text-navy"
+              className="inline-flex w-fit items-center justify-center rounded-lg border-2 border-white px-6 py-3 text-nav-link font-medium text-white transition-colors hover:bg-white hover:text-navy"
             >
               Contact the Admissions Office
             </a>

@@ -25,7 +25,12 @@ function getConnectionString(): string {
 /** Lazily creates the pg pool + drizzle client. Only throws when a query actually runs. */
 export function getDb(): NodePgDatabase<typeof schema> {
   if (!client) {
-    pool = new Pool({ connectionString: getConnectionString() });
+    pool = new Pool({
+      connectionString: getConnectionString(),
+      max: 10,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 10_000,
+    });
     client = drizzle(pool, { schema });
   }
   return client;

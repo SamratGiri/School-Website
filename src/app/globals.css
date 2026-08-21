@@ -1,42 +1,54 @@
 @import "tailwindcss";
 
-/* Design tokens sourced from DESIGN.md ("Academic Excellence" system) */
+/* Design tokens from DESIGN.MD ("Rapti Modern Academy Design System") */
 @theme inline {
-  --font-sans: var(--font-hanken-grotesk);
-  --font-serif: var(--font-libre-caslon-text);
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-merriweather);
 
   /* Brand */
-  --color-navy: #002b5e;
-  --color-navy-deep: #021024;
-  --color-navy-royal: #0a3f8c;
-  --color-navy-tint: #4d6a9e;
-  --color-red: #b8101f;
-  --color-red-bright: #dc3034;
+  --color-navy: #123b63;
+  --color-navy-deep: #0b2a4a;
+  --color-navy-royal: #123b63;
+  --color-blue: #2f6f9f;
+  --color-blue-soft: #e7f0f6;
+  --color-red: #c8102e;
+  --color-red-dark: #a80e27;
+  --color-red-bright: #e0253f;
+  --color-gold: #f2c94c;
+  --color-gold-dark: #b08900;
 
   /* Neutrals */
   --color-canvas: #ffffff;
-  --color-editorial: #f4f4f4;
-  --color-hairline: #e5e5e5;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #44474f;
+  --color-editorial: #f1f6fa;
+  --color-hairline: #e8eef2;
+  --color-border: #d9e2e8;
+  --color-ink: #1f2933;
+  --color-ink-muted: #64748b;
 
-  /* Type scale */
-  --text-display-hero: 64px;
-  --text-display-hero--line-height: 72px;
-  --text-display-hero-mobile: 40px;
-  --text-display-hero-mobile--line-height: 48px;
-  --text-headline-quote: 32px;
+  /* Type scale (DESIGN.MD font hierarchy) */
+  --text-display-hero: 48px;
+  --text-display-hero--line-height: 56px;
+  --text-display-hero-mobile: 32px;
+  --text-display-hero-mobile--line-height: 38px;
+  --text-headline-quote: 36px;
   --text-headline-quote--line-height: 44px;
-  --text-headline-section: 24px;
-  --text-headline-section--line-height: 32px;
+  --text-headline-section: 26px;
+  --text-headline-section--line-height: 34px;
   --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
+  --text-body-lg--line-height: 29px;
   --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
+  --text-body-md--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 21px;
   --text-label-caps: 12px;
   --text-label-caps--line-height: 16px;
-  --text-nav-link: 14px;
-  --text-nav-link--line-height: 20px;
+  --text-nav-link: 15px;
+  --text-nav-link--line-height: 22px;
+
+  /* Shadows (DESIGN.MD shadow system) */
+  --shadow-card: 0 6px 20px rgba(18, 59, 99, 0.08);
+  --shadow-navbar: 0 2px 12px rgba(18, 59, 99, 0.08);
+  --shadow-large: 0 12px 32px rgba(18, 59, 99, 0.1);
 }
 
 body {
@@ -44,11 +56,11 @@ body {
   color: var(--color-ink);
 }
 
-/* Visible focus ring for keyboard users (ui-ux-pro-max: accessibility) */
+/* Visible focus ring for keyboard users (accessibility) */
 :focus-visible {
   outline: 2px solid var(--color-red);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* Brand-tinted text selection */

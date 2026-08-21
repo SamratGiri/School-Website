@@ -15,6 +15,7 @@ interface NewsFormProps {
     title: string;
     excerpt: string;
     body: string;
+    category: string;
     imagePublicId: string | null;
     imageUrl: string | null;
     publishedAt: Date;
@@ -44,6 +45,20 @@ export function NewsForm({ initialValues }: NewsFormProps) {
       </FormField>
       <FormField label="Excerpt" htmlFor="excerpt">
         <TextArea name="excerpt" id="excerpt" defaultValue={initialValues?.excerpt} rows={3} required />
+      </FormField>
+      <FormField label="Category" htmlFor="category">
+        <select
+          name="category"
+          id="category"
+          defaultValue={initialValues?.category ?? "Notice"}
+          className="h-11 w-full rounded-lg border border-border bg-white px-3 text-body-md text-ink outline-none focus:border-blue"
+        >
+          {["Sports", "Academic", "Events", "Notice"].map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
       </FormField>
       <FormField label="Body" htmlFor="body">
         <TextArea name="body" id="body" defaultValue={initialValues?.body} rows={10} required />

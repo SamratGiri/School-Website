@@ -2,37 +2,19 @@ export const academicsPage = {
   eyebrow: "Academics at Rapti Modern Academy",
   title: "Academics",
   intro:
-    "Our academic program moves from a strong foundation in the early years to focused preparation for national examinations and university study. Small classes and dedicated teachers support every stage of the journey.",
+    "Rapti Modern Academy offers focused higher secondary programs in Science and Management. Our curriculum is designed to prepare students for university entrance and successful careers through rigorous instruction and personal mentorship.",
   programs: [
     {
-      title: "Early Years",
-      level: "Nursery – Kindergarten",
-      description:
-        "Play-based learning that builds early literacy, numeracy, and the confidence to thrive in school.",
-    },
-    {
-      title: "Primary School",
-      level: "Grades 1 – 5",
-      description:
-        "A broad foundation in language, mathematics, science, and the humanities, taught through hands-on activities.",
-    },
-    {
-      title: "Lower Secondary",
-      level: "Grades 6 – 8",
-      description:
-        "Deeper subject study that develops critical thinking, research habits, and independent learning.",
-    },
-    {
-      title: "Secondary School",
-      level: "Grades 9 – 10 (SEE)",
-      description:
-        "Rigorous preparation for the Secondary Education Examination with structured revision and assessment.",
-    },
-    {
-      title: "Higher Secondary (+2)",
+      title: "+2 Science",
       level: "Grades 11 – 12",
       description:
-        "Specialized streams in Science, Management, and Humanities with focused university preparation.",
+        "A rigorous program in physics, chemistry, and biology with mathematics, preparing students for medical, engineering, and pure science careers.",
+    },
+    {
+      title: "+2 Management",
+      level: "Grades 11 – 12",
+      description:
+        "A comprehensive program covering accounting, business studies, and economics, building the foundation for careers in business, finance, and administration.",
     },
   ],
   approach: {

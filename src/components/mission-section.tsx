@@ -19,7 +19,7 @@ interface MissionSectionProps {
 
 export function MissionSection({ mission }: MissionSectionProps) {
   return (
-    <section aria-labelledby="mission-heading" className="bg-editorial">
+    <section id="mission" aria-labelledby="mission-heading" className="bg-editorial">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 md:items-center md:gap-16 md:px-16 md:py-30">
         <div className="relative">
           <FadeIn variant="scale" amount={0.6}>
@@ -43,7 +43,7 @@ export function MissionSection({ mission }: MissionSectionProps) {
         </div>
 
         <FadeIn variant="scale" delay={0.3}>
-          <div className="group relative aspect-4/5 w-full max-w-md overflow-hidden rounded-sm md:ml-auto">
+          <div className="group relative aspect-4/5 w-full max-w-md overflow-hidden rounded-xl md:ml-auto">
             <Image
               src={mission.missionVideoImage}
               alt={mission.missionVideoImageAlt}

@@ -19,7 +19,7 @@ export const PageIntro = ({
           {eyebrow}
           <span aria-hidden="true" className="h-px w-6 bg-navy/40" />
         </p>
-        <h1 className="mt-4 text-display-hero-mobile font-extrabold tracking-[-0.02em] text-ink">
+        <h1 className="mt-4 text-display-hero-mobile font-bold tracking-[-0.02em] text-navy">
           {title}
         </h1>
         <p className="mt-6 text-body-lg text-ink-muted">{description}</p>

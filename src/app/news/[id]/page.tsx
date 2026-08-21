@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { newsEventImageUrl } from "@/lib/image-urls";
+import { formatDate } from "@/lib/dates";
 import { getNewsById } from "@/lib/queries";
 import { getPublicSiteSettings } from "@/lib/public-settings";
 
@@ -35,14 +36,19 @@ export default async function NewsDetailPage({
             <Link href="/news" className="text-body-md text-red transition-colors hover:text-navy">
               &larr; All news
             </Link>
-            <p className="mt-6 text-label-caps font-semibold tracking-[0.1em] text-red uppercase">
-              {item.publishedAt.toLocaleDateString()}
-            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-navy px-3 py-1 text-label-caps font-semibold tracking-[0.1em] text-white uppercase">
+                {item.category}
+              </span>
+              <p className="text-label-caps font-semibold tracking-[0.1em] text-red uppercase">
+                {formatDate(item.publishedAt)}
+              </p>
+            </div>
             <h1 className="mt-3 text-display-hero-mobile font-extrabold tracking-[-0.02em] text-ink">
               {item.title}
             </h1>
             {image && (
-              <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-sm">
+              <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-xl">
                 <Image src={image} alt={item.title} fill sizes="768px" className="object-cover" />
               </div>
             )}

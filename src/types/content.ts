@@ -11,6 +11,8 @@ export interface HeroSlide {
 export interface HomeContent {
   readonly heroEyebrow: string;
   readonly heroHeading: string;
+  readonly heroTagline: string;
+  readonly heroDescription: string;
   readonly heroSlides: readonly HeroSlide[];
   readonly missionQuote: string;
   readonly missionAttribution: string;

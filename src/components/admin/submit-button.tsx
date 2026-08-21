@@ -14,7 +14,7 @@ export function SubmitButton({ label, pendingLabel = "Saving…" }: SubmitButton
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex cursor-pointer items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep disabled:opacity-60"
+      className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep disabled:opacity-60"
     >
       {pending ? pendingLabel : label}
     </button>

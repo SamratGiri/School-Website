@@ -1,5 +1,12 @@
 import { toGalleryImage } from "@/lib/image-urls";
-import { getEventsList, getGalleryImages, getNewsList, getProgramsList } from "@/lib/queries";
+import {
+  getDocumentsList,
+  getEventsList,
+  getGalleryImages,
+  getNewsList,
+  getProgramsList,
+  getStaffList,
+} from "@/lib/queries";
 import { galleryImages as placeholderGalleryImages } from "@/lib/site-content";
 import type { GalleryImage } from "@/types/gallery";
 
@@ -38,6 +45,24 @@ export async function getPublicEventsList() {
 export async function getPublicProgramsList() {
   try {
     return await getProgramsList();
+  } catch {
+    return [];
+  }
+}
+
+/** Returns staff, falling back to an empty list when the DB is unavailable. */
+export async function getPublicStaffList() {
+  try {
+    return await getStaffList();
+  } catch {
+    return [];
+  }
+}
+
+/** Returns documents, falling back to an empty list when the DB is unavailable. */
+export async function getPublicDocumentsList() {
+  try {
+    return await getDocumentsList();
   } catch {
     return [];
   }

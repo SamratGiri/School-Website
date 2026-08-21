@@ -9,10 +9,22 @@ import {
   homeContentDefaults,
 } from "@/lib/content-defaults";
 import { getDb, isDbConfigured } from "@/lib/db";
-import { admins, events, facilities, gallery, news, pages, programs, settings } from "@/lib/schema";
+import {
+  admins,
+  documents,
+  enquiries,
+  events,
+  facilities,
+  gallery,
+  news,
+  pages,
+  programs,
+  settings,
+  staff,
+} from "@/lib/schema";
 import type { PageContent, PageSlug } from "@/types/content";
 
-const DB_CACHE_REVALIDATE = 60; // seconds; admin writes call revalidatePath to bust it
+const DB_CACHE_REVALIDATE = 300; // seconds; admin writes call revalidatePath to bust it
 
 const PAGE_TITLES: Record<PageSlug, string> = {
   home: "Home",
@@ -105,6 +117,7 @@ export async function createNewsItem(input: {
   title: string;
   excerpt: string;
   body: string;
+  category: string;
   imagePublicId: string | null;
   imageUrl: string | null;
   publishedAt: Date;
@@ -124,6 +137,7 @@ export async function updateNewsItem(
     title: string;
     excerpt: string;
     body: string;
+    category: string;
     imagePublicId: string | null;
     imageUrl: string | null;
     publishedAt: Date;
@@ -405,4 +419,163 @@ export async function getAdminByUsername(username: string) {
   if (!isDbConfigured()) return null;
   const rows = await getDb().select().from(admins).where(eq(admins.username, username)).limit(1);
   return rows[0] ?? null;
+}
+
+export const getStaffList = unstable_cache(
+  async () => {
+    if (!isDbConfigured()) return [];
+    return getDb().select().from(staff).orderBy(asc(staff.sortOrder));
+  },
+  ["staff-list"],
+  { revalidate: DB_CACHE_REVALIDATE, tags: ["staff"] }
+);
+
+export const getStaffById = unstable_cache(
+  async (id: number) => {
+    if (!isDbConfigured()) return null;
+    const rows = await getDb().select().from(staff).where(eq(staff.id, id)).limit(1);
+    return rows[0] ?? null;
+  },
+  ["staff"],
+  { revalidate: DB_CACHE_REVALIDATE, tags: ["staff"] }
+);
+
+export async function createStaffItem(input: {
+  name: string;
+  position: string;
+  department: string;
+  email: string | null;
+  phone: string | null;
+  imagePublicId: string | null;
+  imageUrl: string | null;
+  sortOrder: number;
+}) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  const rows = await getDb().insert(staff).values(input).returning({ id: staff.id });
+  return rows[0].id;
+}
+
+export async function updateStaffItem(
+  id: number,
+  input: {
+    name: string;
+    position: string;
+    department: string;
+    email: string | null;
+    phone: string | null;
+    imagePublicId: string | null;
+    imageUrl: string | null;
+    sortOrder: number;
+  }
+) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().update(staff).set(input).where(eq(staff.id, id));
+}
+
+export async function deleteStaffItem(id: number) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().delete(staff).where(eq(staff.id, id));
+}
+
+export const getDocumentsList = unstable_cache(
+  async () => {
+    if (!isDbConfigured()) return [];
+    return getDb().select().from(documents).orderBy(asc(documents.sortOrder));
+  },
+  ["documents-list"],
+  { revalidate: DB_CACHE_REVALIDATE, tags: ["documents"] }
+);
+
+export const getDocumentById = unstable_cache(
+  async (id: number) => {
+    if (!isDbConfigured()) return null;
+    const rows = await getDb().select().from(documents).where(eq(documents.id, id)).limit(1);
+    return rows[0] ?? null;
+  },
+  ["document"],
+  { revalidate: DB_CACHE_REVALIDATE, tags: ["documents"] }
+);
+
+export async function createDocumentItem(input: {
+  title: string;
+  category: string;
+  description: string | null;
+  fileUrl: string;
+  filePublicId: string | null;
+  sortOrder: number;
+}) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  const rows = await getDb().insert(documents).values(input).returning({ id: documents.id });
+  return rows[0].id;
+}
+
+export async function updateDocumentItem(
+  id: number,
+  input: {
+    title: string;
+    category: string;
+    description: string | null;
+    fileUrl: string;
+    filePublicId: string | null;
+    sortOrder: number;
+  }
+) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().update(documents).set(input).where(eq(documents.id, id));
+}
+
+export async function deleteDocumentItem(id: number) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().delete(documents).where(eq(documents.id, id));
+}
+
+export const getEnquiriesList = unstable_cache(
+  async () => {
+    if (!isDbConfigured()) return [];
+    return getDb().select().from(enquiries).orderBy(desc(enquiries.createdAt));
+  },
+  ["enquiries-list"],
+  { revalidate: DB_CACHE_REVALIDATE, tags: ["enquiries"] }
+);
+
+export async function markEnquiryRead(id: number) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().update(enquiries).set({ isRead: true }).where(eq(enquiries.id, id));
+}
+
+export async function deleteEnquiry(id: number) {
+  if (!isDbConfigured()) {
+    throw new Error(
+      "No database is configured. Add DATABASE_URL to .env.local (see .env.example) to save changes."
+    );
+  }
+  await getDb().delete(enquiries).where(eq(enquiries.id, id));
 }

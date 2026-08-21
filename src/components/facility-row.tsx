@@ -14,7 +14,7 @@ export const FacilityRow = ({
   imageOnLeft,
 }: FacilityRowProps): ReactElement => {
   const image = (
-    <div className="relative aspect-4/3 w-full overflow-hidden rounded-sm">
+    <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl">
       <Image
         src={facility.image}
         alt={facility.alt}

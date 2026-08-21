@@ -2,7 +2,7 @@ export const aboutPage = {
   eyebrow: "About Rapti Modern Academy",
   title: "About Us",
   intro:
-    "Rapti Modern Academy is a co-educational day school in Kathmandu, Nepal, committed to academic excellence with a global perspective.",
+    "Rapti Modern Academy is a co-educational school in Ghorahi, Dang, Nepal, offering quality higher secondary education in Science and Management with a commitment to academic excellence and character.",
   story: {
     heading: "A School Built on Excellence and Care",
     paragraphs: [

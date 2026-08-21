@@ -8,7 +8,7 @@ interface FormFieldProps {
 }
 
 const inputClass =
-  "w-full rounded-sm border border-hairline bg-white px-4 py-3 text-body-md text-ink outline-none transition-colors focus:border-navy";
+  "w-full rounded-lg border border-border bg-white px-4 py-3 text-body-md text-ink outline-none transition-colors focus:border-blue";
 
 export function FormField({ label, htmlFor, hint, children }: FormFieldProps) {
   return (

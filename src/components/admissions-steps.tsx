@@ -24,7 +24,7 @@ export const AdmissionsSteps = ({ heading, steps }: AdmissionsStepsProps): React
         <ol className="mt-10 grid gap-6 md:grid-cols-2">
           {steps.map((step, index) => (
             <FadeIn key={step.title} delay={index * 0.05} amount={0.2}>
-              <li className="flex h-full gap-5 rounded-sm border border-hairline bg-white p-6">
+              <li className="flex h-full gap-5 rounded-xl border border-hairline bg-white p-6">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-navy text-label-caps font-semibold text-white">
                   {index + 1}
                 </span>

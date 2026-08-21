@@ -13,7 +13,7 @@ export const AboutStory = ({ story }: AboutStoryProps): ReactElement => {
     <section aria-labelledby="about-story-heading" className="bg-white">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 md:grid-cols-2 md:gap-16 md:px-16 md:py-30">
         <FadeIn amount={0.3}>
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-sm">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl">
             <Image
               src={story.storyImage}
               alt={story.storyImageAlt}

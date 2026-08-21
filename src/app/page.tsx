@@ -1,17 +1,22 @@
+import { AboutPreviewSection } from "@/components/about-preview-section";
+import { CtaSection } from "@/components/cta-section";
 import { GallerySection } from "@/components/gallery-section";
 import { HeroSection } from "@/components/hero-section";
 import { MissionSection } from "@/components/mission-section";
 import { NewsEventsSection } from "@/components/news-events-section";
+import { ProgramsSection } from "@/components/programs-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StatsBar } from "@/components/stats-bar";
 import { getPublicGalleryImages } from "@/lib/public-data";
 import { getPublicPageContent } from "@/lib/public-content";
 import { getPublicSiteSettings } from "@/lib/public-settings";
-import type { HomeContent } from "@/types/content";
+import type { AboutContent, HomeContent } from "@/types/content";
 
 export default async function Home() {
   const settings = await getPublicSiteSettings();
   const content = (await getPublicPageContent("home")) as HomeContent;
+  const aboutContent = (await getPublicPageContent("about")) as AboutContent;
   const galleryImages = await getPublicGalleryImages(5);
 
   return (
@@ -27,11 +32,20 @@ export default async function Home() {
         <HeroSection
           eyebrow={content.heroEyebrow}
           heading={content.heroHeading}
+          tagline={content.heroTagline}
+          description={content.heroDescription}
           slides={content.heroSlides}
         />
+        <ProgramsSection />
+        <AboutPreviewSection content={aboutContent} />
         <MissionSection mission={content} />
-        <GallerySection images={galleryImages} />
+        <StatsBar />
         <NewsEventsSection />
+        <CtaSection
+          title="Begin Your Journey at Rapti Modern Academy"
+          description="Take the first step toward a bright future. Admissions are now open for +2 Science and +2 Management programs."
+        />
+        <GallerySection images={galleryImages} />
       </main>
       <SiteFooter settings={settings} />
     </>

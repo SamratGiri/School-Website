@@ -15,6 +15,7 @@ function parseNewsForm(formData: FormData): {
   title: string;
   excerpt: string;
   body: string;
+  category: string;
   imagePublicId: string | null;
   imageUrl: string | null;
   publishedAt: Date;
@@ -22,11 +23,12 @@ function parseNewsForm(formData: FormData): {
   const title = String(formData.get("title") ?? "").trim();
   const excerpt = String(formData.get("excerpt") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim() || "Notice";
   const imagePublicId = String(formData.get("imagePublicId") ?? "").trim() || null;
   const imageUrl = String(formData.get("imageUrl") ?? "").trim() || null;
   const publishedAtValue = String(formData.get("publishedAt") ?? "").trim();
   const publishedAt = publishedAtValue ? new Date(publishedAtValue) : new Date();
-  return { title, excerpt, body, imagePublicId, imageUrl, publishedAt };
+  return { title, excerpt, body, category, imagePublicId, imageUrl, publishedAt };
 }
 
 export async function saveNewsItem(

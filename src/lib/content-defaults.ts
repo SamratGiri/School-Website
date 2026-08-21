@@ -10,13 +10,13 @@ import type {
 export const schoolDefaults = {
   name: "Rapti Modern Academy",
   shortName: "Rapti Modern",
-  tagline: "Academic excellence with a global perspective.",
+  tagline: "Your Journey Starts Here",
 } as const;
 
 export const contactDefaults = {
-  address: "123 Academy Road, Kathmandu, Nepal",
-  email: "info@raptimodernacademy.edu.np",
-  phone: "+977-1-000-0000",
+  address: "Ghorahi Sub-Metropolitan City-16, Sarra, Dang, Nepal",
+  email: "raptimodernacademy@gmail.com",
+  phone: "9857835990",
 } as const;
 
 export const socialLinksDefaults = [
@@ -26,7 +26,10 @@ export const socialLinksDefaults = [
 
 export const homeContentDefaults: HomeContent = {
   heroEyebrow: "Welcome to Rapti Modern Academy",
-  heroHeading: "Academic Excellence. Global Perspective.",
+  heroHeading: "Rapti Modern Academy",
+  heroTagline: "Your Journey Starts Here",
+  heroDescription:
+    "Quality higher secondary education in Science and Management at Ghorahi, Dang. Modern facilities, dedicated teachers, and a community built on trust and achievement.",
   heroSlides: [
     {
       image: "https://picsum.photos/seed/rapti-hero-1/1920/1080",
@@ -53,7 +56,7 @@ export const homeContentDefaults: HomeContent = {
 
 export const aboutContentDefaults: AboutContent = {
   intro:
-    "Rapti Modern Academy is a co-educational day school in Kathmandu, Nepal, committed to academic excellence with a global perspective.",
+    "Rapti Modern Academy is a co-educational school in Ghorahi, Dang, Nepal, offering quality higher secondary education in Science and Management with a commitment to academic excellence and character.",
   storyHeading: "A School Built on Excellence and Care",
   storyParagraphs: [
     "Founded on the belief that every student can achieve more than they imagine, Rapti Modern Academy pairs a rigorous academic program with a warm, supportive community. We prepare students not only for examinations but for the challenges of a rapidly changing world.",

@@ -5,7 +5,7 @@ import type { CloudinaryUploadWidgetResults } from "next-cloudinary";
 import type { ReactNode } from "react";
 
 interface CloudinaryUploadButtonProps {
-  readonly folder: "gallery" | "news" | "events" | "facilities";
+  readonly folder: "gallery" | "news" | "events" | "facilities" | "staff";
   readonly onUploaded: (info: {
     publicId: string;
     secureUrl: string;
@@ -76,7 +76,7 @@ export function CloudinaryUploadButton({
           type="button"
           onClick={() => open()}
           disabled={isLoading}
-          className="inline-flex cursor-pointer items-center justify-center rounded-sm bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-navy px-5 py-3 text-nav-link font-medium text-white transition-colors hover:bg-navy-deep disabled:opacity-60"
         >
           {children ?? "Upload Photos"}
         </button>

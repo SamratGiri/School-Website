@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { deleteNews } from "@/lib/actions/news";
+import { formatDate } from "@/lib/dates";
 import { getNewsList } from "@/lib/queries";
 
 import { DeleteButton } from "@/components/admin/delete-button";
@@ -26,10 +27,15 @@ export default async function AdminNewsPage() {
             className="flex flex-wrap items-center justify-between gap-4 rounded-sm border border-hairline bg-white px-6 py-4"
           >
             <div>
-              <p className="text-headline-section font-bold text-navy">{item.title}</p>
-              <p className="text-body-md text-ink-muted">
-                {item.publishedAt.toLocaleDateString()}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-navy px-2.5 py-0.5 text-label-caps font-semibold tracking-[0.1em] text-white uppercase">
+                  {item.category}
+                </span>
+                <p className="text-body-md text-ink-muted">
+                  {formatDate(item.publishedAt)}
+                </p>
+              </div>
+              <p className="mt-2 text-headline-section font-bold text-navy">{item.title}</p>
             </div>
             <div className="flex items-center gap-3">
               <Link

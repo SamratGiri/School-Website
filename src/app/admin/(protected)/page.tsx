@@ -3,7 +3,7 @@ import Link from "next/link";
 const dashboardCards = [
   {
     label: "Pages",
-    description: "Edit the five main website pages.",
+    description: "Edit the main website pages.",
     href: "/admin/pages",
   },
   {
@@ -15,6 +15,21 @@ const dashboardCards = [
     label: "Events",
     description: "Add, edit, and delete school events.",
     href: "/admin/events",
+  },
+  {
+    label: "Staff",
+    description: "Manage the staff directory.",
+    href: "/admin/staff",
+  },
+  {
+    label: "Documents",
+    description: "Upload forms, policies, and brochures.",
+    href: "/admin/documents",
+  },
+  {
+    label: "Enquiries",
+    description: "Read and reply to contact form messages.",
+    href: "/admin/enquiries",
   },
   {
     label: "Gallery",
@@ -48,7 +63,7 @@ export default function AdminDashboardPage() {
           <Link
             key={card.href}
             href={card.href}
-            className="block rounded-sm border border-hairline bg-white p-6 transition-colors hover:border-navy"
+            className="block rounded-xl border border-hairline bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-navy hover:shadow-large"
           >
             <h2 className="text-headline-section font-bold text-navy">{card.label}</h2>
             <p className="mt-2 text-body-md text-ink-muted">{card.description}</p>

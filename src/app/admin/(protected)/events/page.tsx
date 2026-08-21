@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { deleteEvent } from "@/lib/actions/events";
+import { formatDate } from "@/lib/dates";
 import { getEventsList } from "@/lib/queries";
 
 import { DeleteButton } from "@/components/admin/delete-button";
@@ -28,7 +29,7 @@ export default async function AdminEventsPage() {
             <div>
               <p className="text-headline-section font-bold text-navy">{item.title}</p>
               <p className="text-body-md text-ink-muted">
-                {item.eventDate.toLocaleDateString()} &middot; {item.location}
+                {formatDate(item.eventDate)} &middot; {item.location}
               </p>
             </div>
             <div className="flex items-center gap-3">

@@ -6,13 +6,13 @@ import type { FacilityItem } from "@/types/facility";
 export const school = {
   name: "Rapti Modern Academy",
   shortName: "Rapti Modern",
-  tagline: "Academic excellence with a global perspective.",
+  tagline: "Your Journey Starts Here",
 };
 
 export const contact = {
-  address: "123 Academy Road, Kathmandu, Nepal",
-  email: "info@raptimodernacademy.edu.np",
-  phone: "+977-1-000-0000",
+  address: "Ghorahi Sub-Metropolitan City-16, Sarra, Dang, Nepal",
+  email: "raptimodernacademy@gmail.com",
+  phone: "9857835990",
   admissionsFormHref: "/admissions",
 };
 
@@ -120,8 +120,8 @@ export const facilities: readonly FacilityItem[] = [
 ] as const;
 
 export const footerQuickLinks = [
+  { label: "Staff Directory", href: "/staff" },
+  { label: "Downloads", href: "/downloads" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },
-  { label: "Accessibility", href: "/accessibility" },
-  { label: "Campus Safety", href: "/campus-safety" },
 ];
