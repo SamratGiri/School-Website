@@ -17,11 +17,8 @@ export const metadata: Metadata = {
 };
 
 const PHONE_NUMBERS = [
-  "9857835990",
-  "9851232328",
-  "9857837259",
-  "9857837256",
-  "9857831684",
+  "985000000",
+
 ];
 
 const ContactPage = async (): Promise<ReactElement> => {

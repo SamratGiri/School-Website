@@ -14,7 +14,7 @@ You are an expert Next.js developer and UI/UX designer specializing in professio
 - Name: Rapti Modern Academy
 - Location: Ghorahi Sub-Metropolitan City-16 Sarra, Dang, Nepal
 - Programs: +2 Science, +2 Management
-- Contact: 9857835990, 9851232328, 9857837259, 9857837256, 9857831684
+
 - Email: raptimodernacademy@gmail.com
 - Tagline: "Your Journey Starts Here"
 
@@ -351,7 +351,6 @@ Managed by school admin with NO technical skills. Content must be easily updatab
 
 Remember: This is a real school website for Rapti Modern Academy in Dang, Nepal. Keep it professional, trustworthy, and appropriate for the audience. No flashy designs, no over-the-top animations. The goal is to increase admissions by building trust with parents and appealing to students.
 
-
 IMPORTANT UPDATE - EXPAND THE WEBSITE INTO A FULL SCHOOL MANAGEMENT SYSTEM:
 
 I need to add comprehensive functionality beyond the public website. This will transform the project into a complete School Management System (SMS) with role-based access.
@@ -361,6 +360,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 1. USER ROLES & AUTHENTICATION:
 
 **Roles:**
+
 - Super Admin (Principal)
 - Admin (Office Staff)
 - Teacher
@@ -369,6 +369,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Public Visitor (no login)
 
 **Authentication:**
+
 - Secure login for all roles
 - Registration with approval workflow
 - Password reset functionality
@@ -380,6 +381,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 2. PRINCIPAL DASHBOARD (Super Admin):
 
 **Overview:**
+
 - Total students, teachers, staff count
 - Today's attendance percentage
 - Recent admissions
@@ -388,6 +390,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Notice board quick access
 
 **Student Management:**
+
 - View all students with filters (class, section, house)
 - Student profiles with complete information
 - Academic performance tracking
@@ -397,6 +400,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Parent/guardian details
 
 **Staff Management:**
+
 - Teacher profiles with qualifications
 - Staff attendance
 - Class assignments
@@ -405,6 +409,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Salary management (basic)
 
 **Academic Management:**
+
 - Class creation and management
 - Subject assignment
 - Exam schedule creation
@@ -413,6 +418,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Report card generation
 
 **Fee Management:**
+
 - Fee structure setup
 - Student fee status
 - Payment tracking
@@ -421,6 +427,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Monthly/yearly reports
 
 **Communication:**
+
 - Send notices to specific classes/parents
 - Announcement board
 - Event notifications
@@ -428,6 +435,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Parent-teacher meeting scheduling
 
 **Reports:**
+
 - Student performance reports
 - Attendance reports
 - Fee collection reports
@@ -438,12 +446,14 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 3. TEACHER PORTAL:
 
 **Dashboard:**
+
 - Today's classes/timetable
 - Mark attendance
 - Pending tasks
 - Recent notices
 
 **Student Management:**
+
 - View assigned students
 - Enter marks/grades
 - Track student progress
@@ -451,17 +461,20 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Assignment management
 
 **Attendance:**
+
 - Daily attendance marking
 - Monthly attendance view
 - Leave management
 
 **Results:**
+
 - Enter exam marks
 - Generate class reports
 - Subject-wise performance
 - Individual student progress
 
 **Resources:**
+
 - Upload study materials
 - Share assignments
 - Create quizzes (basic)
@@ -469,23 +482,27 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 4. STUDENT PORTAL:
 
 **Dashboard:**
+
 - Today's timetable
 - Recent notices
 - Assignment deadlines
 - Exam schedule
 
 **Academic:**
+
 - View results/marks
 - Subject-wise performance
 - Attendance record
 - Progress reports
 
 **Assignments:**
+
 - View assignments
 - Submit work online
 - Check grades/feedback
 
 **Personal:**
+
 - Profile information
 - ID card (digital)
 - Fee status (their own)
@@ -493,24 +510,28 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 5. PARENT PORTAL:
 
 **Dashboard:**
+
 - Children overview
 - Recent announcements
 - Upcoming events
 - Fee dues
 
 **Child Information:**
+
 - Academic results
 - Attendance records
 - Assignment completion
 - Behavior reports
 
 **Communication:**
+
 - Messages from school
 - Teacher feedback
 - Meeting requests
 - Notifications
 
 **Fees:**
+
 - View fee structure
 - Payment history
 - Due amounts
@@ -519,6 +540,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 6. ADMIN/STAFF FUNCTIONS:
 
 **Admissions:**
+
 - Online application forms
 - Applicant tracking
 - Document verification
@@ -526,22 +548,26 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Student enrollment
 
 **Attendance Management:**
+
 - Daily attendance entry
 - Attendance reports
 - Leave tracking
 
 **Fee Management:**
+
 - Fee collection
 - Receipt generation
 - Payment tracking
 - Defaulters list
 
 **Communication:**
+
 - Bulk SMS/Email
 - Notice publishing
 - Event management
 
 **Document Management:**
+
 - Upload documents
 - Student records
 - Staff records
@@ -550,6 +576,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 7. KEY FEATURES BY MODULE:
 
 **Academic Module:**
+
 - Class/Section management
 - Subject management
 - Timetable creation
@@ -559,6 +586,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Progress tracking
 
 **Attendance Module:**
+
 - Daily attendance (class-wise)
 - Student attendance
 - Staff attendance
@@ -566,6 +594,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Reports
 
 **Examination Module:**
+
 - Exam types (Unit Test, Terminal, Final)
 - Mark entry (subject-wise)
 - Grade calculation
@@ -574,6 +603,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Topper lists
 
 **Fee Module:**
+
 - Fee types (Admission, Monthly, Exam, etc.)
 - Fee structure per class
 - Payment recording
@@ -582,6 +612,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Reports
 
 **Communication Module:**
+
 - Internal messaging
 - Notice board
 - SMS integration
@@ -589,6 +620,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Parent communication
 
 **HR Module (Staff):**
+
 - Staff profiles
 - Attendance
 - Leave management
@@ -596,12 +628,14 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Appraisal records
 
 **Library Module (Optional):**
+
 - Book catalog
 - Issue/Return
 - Fine management
 - Library cards
 
 **Transport Module (Optional):**
+
 - Route management
 - Vehicle tracking
 - Student allocation
@@ -610,56 +644,72 @@ I need to add comprehensive functionality beyond the public website. This will t
 ### 8. DATABASE SCHEMA (Prisma/PostgreSQL):
 
 **Users:**
+
 - id, name, email, password, role, phone, address, avatar, status
 
 **Students:**
+
 - id, user_id, admission_number, class_id, section_id, roll_number, house, DOB, gender, blood_group, admission_date
 
 **Parents:**
+
 - id, user_id, student_id, relationship, occupation, phone
 
 **Teachers:**
+
 - id, user_id, employee_code, qualification, subject_ids, class_ids, joining_date, salary
 
 **Classes:**
+
 - id, name, section, class_teacher_id, academic_year
 
 **Subjects:**
+
 - id, name, code, class_id, teacher_id
 
 **Timetable:**
+
 - id, class_id, day, period, subject_id, teacher_id
 
 **Attendance:**
+
 - id, student_id, date, status, marked_by
 
 **Exams:**
+
 - id, name, type, class_id, start_date, end_date
 
 **Marks:**
+
 - id, exam_id, student_id, subject_id, marks_obtained, total_marks, grade
 
 **Fees:**
+
 - id, student_id, fee_type, amount, due_date, paid_amount, status
 
 **Notices:**
+
 - id, title, content, audience, published_date, expiry_date
 
 **Assignments:**
+
 - id, class_id, subject_id, title, description, due_date, file
 
 **Documents:**
+
 - id, title, type, file_url, uploaded_by, category
 
 ### 9. API ROUTES (Next.js App Router):
 
 **Auth:**
+
 - POST /api/auth/register
 - POST /api/auth/login
 - POST /api/auth/logout
 - POST /api/auth/reset-password
 
 **Students:**
+
 - GET /api/students
 - POST /api/students
 - GET /api/students/:id
@@ -670,6 +720,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - GET /api/students/:id/fees
 
 **Teachers:**
+
 - GET /api/teachers
 - POST /api/teachers
 - GET /api/teachers/:id
@@ -678,6 +729,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - GET /api/teachers/:id/attendance
 
 **Classes:**
+
 - GET /api/classes
 - POST /api/classes
 - GET /api/classes/:id
@@ -686,6 +738,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - GET /api/classes/:id/attendance
 
 **Exams:**
+
 - GET /api/exams
 - POST /api/exams
 - GET /api/exams/:id
@@ -693,23 +746,27 @@ I need to add comprehensive functionality beyond the public website. This will t
 - GET /api/exams/:id/results
 
 **Attendance:**
+
 - POST /api/attendance/mark
 - GET /api/attendance/:date/:class_id
 - PUT /api/attendance/:id
 
 **Fees:**
+
 - GET /api/fees
 - POST /api/fees
 - GET /api/fees/:student_id
 - POST /api/fees/:id/pay
 
 **Notices:**
+
 - GET /api/notices
 - POST /api/notices
 - GET /api/notices/:id
 - PUT /api/notices/:id
 
 **Reports:**
+
 - GET /api/reports/student/:id
 - GET /api/reports/class/:id
 - GET /api/reports/attendance
@@ -720,6 +777,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 **Principal Dashboard:**
 
 ### 11. CHARTS & VISUALIZATION:
+
 - Use Recharts or Chart.js
 - Student performance graphs
 - Attendance trends
@@ -729,6 +787,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Enrollment trends
 
 ### 12. REPORTS (Printable PDF):
+
 - Student report card
 - Class performance sheet
 - Attendance register
@@ -738,12 +797,14 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Admission statistics
 
 ### 13. NOTIFICATION SYSTEM:
+
 - In-app notifications
 - Email notifications (using Resend/SendGrid)
 - SMS notifications (using Twilio/Nexmo - optional)
 - Real-time updates (using Pusher/Socket.io - optional)
 
 ### 14. SECURITY:
+
 - Role-based access control
 - Data encryption
 - Input validation
@@ -755,6 +816,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Data backup
 
 ### 15. FILE UPLOADS:
+
 - Student photos
 - Documents (PDF, DOC)
 - Assignment submissions
@@ -765,6 +827,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 ## IMPLEMENTATION PRIORITY:
 
 ### Phase 1 (Critical):
+
 - Authentication system
 - User roles
 - Student management
@@ -773,6 +836,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Basic dashboards
 
 ### Phase 2 (High):
+
 - Attendance system
 - Exam/Results system
 - Fee management
@@ -780,6 +844,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - Parent portal
 
 ### Phase 3 (Medium):
+
 - Timetable management
 - Assignment system
 - Reports generation
@@ -787,6 +852,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - File uploads
 
 ### Phase 4 (Optional):
+
 - Library module
 - Transport module
 - SMS integration
@@ -812,6 +878,7 @@ I need to add comprehensive functionality beyond the public website. This will t
 - [ ] Easy to use for non-technical staff
 
 ## TECH STACK ADDITIONS:
+
 - Database: PostgreSQL with Prisma ORM
 - Auth: NextAuth.js v5
 - Charts: Recharts

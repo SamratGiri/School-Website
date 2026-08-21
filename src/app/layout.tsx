@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 addressCountry: "Nepal",
               },
               email: "raptimodernacademy@gmail.com",
-              telephone: "9857835990",
+              telephone: "983232",
               url: SITE_URL,
             }),
           }}

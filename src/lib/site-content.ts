@@ -12,7 +12,7 @@ export const school = {
 export const contact = {
   address: "Ghorahi Sub-Metropolitan City-16, Sarra, Dang, Nepal",
   email: "raptimodernacademy@gmail.com",
-  phone: "9857835990",
+  phone: "98777323",
   admissionsFormHref: "/admissions",
 };
 

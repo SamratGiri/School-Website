@@ -99,7 +99,7 @@ async function seedStaff(): Promise<void> {
       position: "Principal",
       department: "Administration",
       email: "raptimodernacademy@gmail.com",
-      phone: "9857835990",
+      phone: "9867777",
       sortOrder: 0,
     },
     {
